@@ -1,0 +1,137 @@
+erDiagram
+  ROLES ||--o{ USUARIOS : "tiene"
+  ROLES ||--o{ ROL_PERMISO : "otorga"
+  PERMISOS ||--o{ ROL_PERMISO : "asignado en"
+  USUARIOS |o--o{ PACIENTES : "registra"
+  PACIENTES ||--o| HISTORIA_CLINICA : "tiene"
+  PACIENTES ||--o{ CITAS : "agenda"
+  USUARIOS ||--o{ CITAS : "atiende"
+  TRATAMIENTOS ||--o{ CITAS : "se realiza en"
+  CATEGORIAS_TRATAMIENTO ||--o{ TRATAMIENTOS : "agrupa"
+  PACIENTES ||--o{ PACIENTE_TRATAMIENTO : "sigue"
+  TRATAMIENTOS ||--o{ PACIENTE_TRATAMIENTO : "es seguido en"
+  USUARIOS ||--o{ PACIENTE_TRATAMIENTO : "dirige"
+  PACIENTES ||--o{ CONSENTIMIENTOS : "firma"
+  TRATAMIENTOS ||--o{ CONSENTIMIENTOS : "requiere"
+  PACIENTE_TRATAMIENTO ||--o{ SESIONES_TRATAMIENTO : "se divide en"
+  CITAS |o--o{ SESIONES_TRATAMIENTO : "origina"
+  PACIENTES ||--o{ FACTURAS : "recibe"
+  USUARIOS |o--o{ FACTURAS : "emite"
+  FACTURAS ||--|{ FACTURA_DETALLE : "contiene"
+  TRATAMIENTOS |o--o{ FACTURA_DETALLE : "se cobra en"
+  FACTURAS ||--o{ PAGOS : "se paga con"
+  USUARIOS |o--o{ PAGOS : "registra"
+  USUARIOS |o--o{ AUDITORIA : "genera"
+
+  ROLES { int id_rol PK
+    string nombre UK
+    string descripcion }
+  PERMISOS { int id_permiso PK
+    string modulo UK
+    string accion UK }
+  ROL_PERMISO { int id_rol PK,FK
+    int id_permiso PK,FK }
+  USUARIOS { int id_usuario PK
+    int id_rol FK
+    string nombres
+    string apellidos
+    string email UK
+    string password_hash
+    string telefono
+    bool activo
+    datetime ultimo_acceso }
+  PACIENTES { int id_paciente PK
+    enum tipo_documento UK
+    string numero_documento UK
+    string nombres
+    string apellidos
+    date fecha_nacimiento
+    enum sexo
+    string telefono
+    string email
+    string direccion
+    string ciudad
+    string contacto_emergencia
+    enum estado
+    bool acepta_datos
+    int created_by FK }
+  HISTORIA_CLINICA { int id_historia PK
+    int id_paciente FK,UK
+    text alergias
+    text enfermedades_previas
+    text medicamentos_actuales
+    text cirugias_previas
+    bool embarazo_lactancia
+    string tipo_piel }
+  CATEGORIAS_TRATAMIENTO { int id_categoria PK
+    string nombre UK
+    string descripcion }
+  TRATAMIENTOS { int id_tratamiento PK
+    int id_categoria FK
+    string nombre
+    int duracion_minutos
+    decimal precio_base
+    int sesiones_recomendadas
+    bool requiere_consentimiento
+    bool activo }
+  PACIENTE_TRATAMIENTO { int id_paciente_tratamiento PK
+    int id_paciente FK
+    int id_tratamiento FK
+    int id_profesional FK
+    date fecha_inicio
+    int sesiones_totales
+    int sesiones_realizadas
+    enum estado }
+  CONSENTIMIENTOS { int id_consentimiento PK
+    int id_paciente FK
+    int id_tratamiento FK
+    datetime fecha_firma
+    string archivo_url }
+  CITAS { int id_cita PK
+    int id_paciente FK
+    int id_tratamiento FK
+    int id_profesional FK
+    date fecha
+    time hora_inicio
+    time hora_fin
+    enum estado
+    string motivo_cancelacion }
+  SESIONES_TRATAMIENTO { int id_sesion PK
+    int id_paciente_tratamiento FK
+    int id_cita FK
+    datetime fecha
+    string zona_tratada
+    text productos_utilizados
+    string foto_antes_url
+    string foto_despues_url }
+  FACTURAS { int id_factura PK
+    string numero_factura UK
+    int id_paciente FK
+    datetime fecha_emision
+    decimal subtotal
+    decimal descuento
+    decimal impuesto
+    decimal total
+    enum estado_pago
+    int created_by FK }
+  FACTURA_DETALLE { int id_detalle PK
+    int id_factura FK
+    int id_tratamiento FK
+    string descripcion
+    int cantidad
+    decimal precio_unitario
+    decimal subtotal }
+  PAGOS { int id_pago PK
+    int id_factura FK
+    datetime fecha_pago
+    decimal monto
+    enum metodo_pago
+    string referencia
+    int registrado_por FK }
+  AUDITORIA { bigint id PK
+    int id_usuario FK
+    string accion
+    string tabla_afectada
+    int id_registro
+    json detalle
+    datetime fecha }
