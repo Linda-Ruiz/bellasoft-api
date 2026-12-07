@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "BellaSoft API",
-    "description": "Pruebas de la API REST de BellaSoft. Requiere la BD bellasoft.sql importada y la API corriendo en localhost:8080. Ejecuta las carpetas en orden.",
+    "description": "Pruebas de la API REST de BellaSoft. Usa la variable baseUrl: importa y elige el entorno \"BellaSoft - Local\" (http://localhost:8080) o \"BellaSoft - Produccion\" (pega aquí tu URL pública). Ejecuta las carpetas en orden.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [

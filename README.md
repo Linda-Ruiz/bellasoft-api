@@ -40,6 +40,15 @@ Postman / Front  ──HTTP/JSON──▶  Controller  ──▶  Service  ─�
 
 > Si Lombok da error con un JDK muy nuevo, sube `lombok.version` en el `pom.xml` y activa el procesamiento de anotaciones en el IDE.
 
+## Producción, Docker y calidad
+
+- **API en producción:** `https://TU-API-PUBLICA` ← reemplaza por tu enlace · Swagger: `/swagger-ui.html`
+- **Docker:** `cp .env.example .env && docker compose up --build` (MySQL + API en el puerto 8080). Detalles en `docs/DESPLIEGUE.md`.
+- **Pruebas y cobertura:** `mvn clean test` → informe en `target/site/jacoco/index.html`.
+- **Informe QA:** `docs/INFORME_QA.md` · **Postman:** `docs/BellaSoft.postman_collection.json` con entornos Local y Producción.
+- **Release:** `v1.0.0` (ver `docs/RELEASE.md`) · **Video:** `docs/GUION_VIDEO.md`.
+- Puerto único: **8080** (variable `PORT`).
+
 ## Endpoints
 
 Todos devuelven y reciben JSON. CRUD estándar en cada recurso: `GET /`, `GET /{id}`, `POST /`, `PUT /{id}`, `DELETE /{id}`.
